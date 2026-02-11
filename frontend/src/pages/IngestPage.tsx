@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Loader2, RefreshCw, Upload, AlertCircle } from "lucide-react";
-import { FileInfo, getTextFiles, ingestFiles } from "../utils/api";
+import { FileInfo, IngestResultData, getTextFiles, ingestFiles } from "../utils/api";
 import { PageHeader } from "../components/IngestPageHeader";
 import { IngestResults } from "../components/Ingest-results";
 import { FileTable } from "../components/FileTable";
@@ -11,7 +11,7 @@ export default function IngestPage() {
   const [files, setFiles] = useState<FileInfo[]>([]);
   const [loading, setLoading] = useState(false);
   const [ingesting, setIngesting] = useState(false);
-  const [ingestResults, setIngestResults] = useState<any>(null);
+  const [ingestResults, setIngestResults] = useState<IngestResultData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

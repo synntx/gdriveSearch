@@ -38,7 +38,12 @@ app.use("/ingest", ingestRoutes);
 app.use("/search", searchRoutes);
 
 app.get("/status", (req, res) => {
-  res.json({ status: "ok", authenticated: !!req.session.tokens });
+  const authenticated = !!req.session.tokens;
+  res.json({
+    status: "ok",
+    authenticated,
+    user: authenticated ? req.session.userInfo ?? null : null,
+  });
 });
 
 const PORT = process.env.PORT || 8080;

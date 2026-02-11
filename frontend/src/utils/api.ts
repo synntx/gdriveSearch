@@ -9,6 +9,18 @@ const api = axios.create({
   withCredentials: true,
 });
 
+export interface UserInfo {
+  id?: string;
+  email?: string;
+  name?: string;
+  picture?: string;
+}
+
+export interface AuthStatus {
+  authenticated: boolean;
+  user: UserInfo | null;
+}
+
 export interface FileInfo {
   id: string;
   name: string;
@@ -24,18 +36,36 @@ export interface SearchResult {
   driveLink: string;
 }
 
+export interface IngestResultData {
+  processed: number;
+  successful: number;
+  failed: number;
+}
+
 export const loginWithGoogle = () => {
   window.location.href = `${API_URL}/auth/google`;
 };
 
-export const checkAuthStatus = async () => {
+export const checkAuthStatus = async (): Promise<AuthStatus> => {
   try {
-    const response =
-      await api.get<AxiosResponse<{ authenticated: boolean }>>("/status");
-    return response.data.authenticated;
+    const response = await api.get<
+      AxiosResponse<{ authenticated: boolean; user: UserInfo | null }>
+    >("/status");
+    return {
+      authenticated: response.data.authenticated,
+      user: response.data.user ?? null,
+    };
   } catch (error) {
     console.error("Error checking auth status:", error);
-    return false;
+    return { authenticated: false, user: null };
+  }
+};
+
+export const logout = async (): Promise<void> => {
+  try {
+    await api.post("/auth/logout");
+  } catch (error) {
+    console.error("Error during logout:", error);
   }
 };
 
@@ -44,7 +74,7 @@ export const getTextFiles = async (): Promise<FileInfo[]> => {
   return response.data.files || [];
 };
 
-export const ingestFiles = async () => {
+export const ingestFiles = async (): Promise<IngestResultData> => {
   const response = await api.post("/ingest");
   return response.data;
 };
