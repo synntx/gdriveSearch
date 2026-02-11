@@ -5,6 +5,7 @@ import driveRoutes from "./routes/drive.route";
 import ingestRoutes from "./routes/ingest.route";
 import searchRoutes from "./routes/search.route";
 import authRoutes from "./routes/auth.route.";
+import userRoutes from "./routes/user.route";
 
 const app = express();
 
@@ -36,9 +37,15 @@ app.use("/auth", authRoutes);
 app.use("/drive", driveRoutes);
 app.use("/ingest", ingestRoutes);
 app.use("/search", searchRoutes);
+app.use("/user", userRoutes);
 
 app.get("/status", (req, res) => {
-  res.json({ status: "ok", authenticated: !!req.session.tokens });
+  const authenticated = !!req.session.tokens;
+  res.json({
+    status: "ok",
+    authenticated,
+    user: authenticated ? req.session.userInfo : undefined,
+  });
 });
 
 const PORT = process.env.PORT || 8080;

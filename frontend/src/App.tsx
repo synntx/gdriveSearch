@@ -11,6 +11,7 @@ import Auth from "./components/Auth";
 import Search from "./components/Search";
 import Navigation from "./components/Navigation";
 import IngestPage from "./pages/IngestPage";
+import ProfilePage from "./pages/ProfilePage";
 
 const App: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
@@ -47,6 +48,7 @@ const App: React.FC = () => {
           <Routes>
             <Route path="/ingest" element={<IngestPage />} />
             <Route path="/search" element={<Search />} />
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="*" element={<Navigate to="/ingest" replace />} />
           </Routes>
         </main>

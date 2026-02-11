@@ -24,6 +24,14 @@ export interface SearchResult {
   driveLink: string;
 }
 
+export interface UserProfile {
+  id: string;
+  email: string;
+  name: string;
+  picture: string;
+  locale?: string;
+}
+
 export const loginWithGoogle = () => {
   window.location.href = `${API_URL}/auth/google`;
 };
@@ -54,4 +62,18 @@ export const searchFiles = async (query: string): Promise<SearchResult[]> => {
     params: { query },
   });
   return response.data.results || [];
+};
+
+export const getUserProfile = async (): Promise<UserProfile> => {
+  const response = await api.get<AxiosResponse<UserProfile>>("/user/profile");
+  return response.data;
+};
+
+export const logout = async (): Promise<void> => {
+  try {
+    await api.post("/user/logout");
+  } catch (error) {
+    console.error("Error during logout:", error);
+  }
+  window.location.reload();
 };

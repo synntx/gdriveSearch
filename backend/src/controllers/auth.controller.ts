@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { getAuthUrl, getTokens, getUserInfo } from "../services/auth.service";
+import { UserProfile } from "../types/user.types";
 
 export const googleAuthRedirect = (req: Request, res: Response) => {
   const url = getAuthUrl();
@@ -12,7 +13,15 @@ export const googleCallback = async (req: Request, res: Response) => {
   try {
     const tokens = await getTokens(code);
 
-    const userInfo = await getUserInfo(tokens.access_token!);
+    const rawUserInfo = await getUserInfo(tokens.access_token!);
+
+    const userInfo: UserProfile = {
+      id: rawUserInfo.id ?? "",
+      email: rawUserInfo.email ?? "",
+      name: rawUserInfo.name ?? "",
+      picture: rawUserInfo.picture ?? "",
+      locale: rawUserInfo.locale ?? undefined,
+    };
 
     req.session.tokens = tokens;
     req.session.userInfo = userInfo;
